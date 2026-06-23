@@ -1,0 +1,206 @@
+/* ══════════════════════════════════════════════
+   MARTA TELÃO — big screen overlay no escritório
+   Fonte: Inter (legibilidade) + Orbitron (números)
+   ══════════════════════════════════════════════ */
+
+.telao-root {
+  position        : absolute;
+  top             : 10px;
+  right           : 10px;
+  width           : 290px;
+  pointer-events  : none;
+  z-index         : 10;
+  filter          : drop-shadow(0 0 20px #00d4ff33);
+  font-family     : 'Inter', system-ui, sans-serif;
+}
+
+/* TV bezel */
+.telao-bezel {
+  background   : rgba(5, 10, 22, 0.92);
+  border       : 1px solid #1e3a5a;
+  border-radius: 8px;
+  padding      : 12px 14px 10px;
+  backdrop-filter: blur(4px);
+  box-shadow:
+    0 0 0 1px #00d4ff18,
+    inset 0 0 30px #00080c33;
+}
+
+/* Header */
+.telao-header {
+  display        : flex;
+  justify-content: space-between;
+  align-items    : center;
+  margin-bottom  : 10px;
+}
+
+.telao-title {
+  font-size    : 11px;
+  font-weight  : 700;
+  letter-spacing: 1.5px;
+  color        : #00d4ff;
+  text-shadow  : 0 0 10px #00d4ff66;
+  text-transform: uppercase;
+}
+
+.telao-interrupt {
+  font-size    : 9px;
+  font-weight  : 600;
+  letter-spacing: 0.5px;
+}
+
+/* Wallets row */
+.telao-wallets {
+  display      : grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap          : 6px;
+  margin-bottom: 10px;
+}
+
+.telao-wallet-card {
+  background   : #0a1828;
+  border       : 1px solid #1a3050;
+  border-radius: 6px;
+  padding      : 6px 8px;
+  display      : flex;
+  flex-direction: column;
+  gap          : 3px;
+}
+
+.telao-wallet-label {
+  font-size    : 8px;
+  font-weight  : 600;
+  letter-spacing: 1.5px;
+  color        : #3a6080;
+  text-transform: uppercase;
+}
+
+.telao-wallet-value {
+  font-family  : 'Orbitron', 'JetBrains Mono', monospace;
+  font-size    : 13px;
+  font-weight  : 700;
+  line-height  : 1;
+  text-shadow  : 0 0 8px currentColor;
+}
+
+/* Divider */
+.telao-divider {
+  height    : 1px;
+  background: linear-gradient(90deg, transparent, #1a3a5a55, transparent);
+  margin    : 8px 0;
+}
+
+/* Section title */
+.telao-section-title {
+  font-size    : 8px;
+  font-weight  : 600;
+  letter-spacing: 2px;
+  color        : #2a4a6a;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+/* Agent rows */
+.telao-agents {
+  display       : flex;
+  flex-direction: column;
+  gap           : 5px;
+}
+
+.telao-agent-row {
+  display    : flex;
+  align-items: center;
+  gap        : 7px;
+}
+
+.telao-agent-label {
+  width      : 42px;
+  font-size  : 10px;
+  font-weight: 500;
+  color      : #7090a0;
+  flex-shrink: 0;
+  overflow   : hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.telao-agent-bars {
+  flex           : 1;
+  display        : flex;
+  flex-direction : column;
+  gap            : 2px;
+}
+
+.telao-bar-group {
+  display    : flex;
+  align-items: center;
+  gap        : 4px;
+}
+
+.telao-bar-label {
+  font-size    : 7px;
+  font-weight  : 600;
+  color        : #2a4a5a;
+  width        : 14px;
+  flex-shrink  : 0;
+  text-transform: uppercase;
+}
+
+.telao-bar-track {
+  flex         : 1;
+  height       : 3px;
+  background   : #0c1825;
+  border-radius: 2px;
+  overflow     : hidden;
+}
+
+.telao-bar-fill {
+  height       : 100%;
+  border-radius: 2px;
+  transition   : width 0.8s ease;
+  box-shadow   : 0 0 4px currentColor;
+}
+
+.telao-bar-num {
+  font-size  : 8px;
+  font-family: 'JetBrains Mono', monospace;
+  color      : #2a4a5a;
+  width      : 26px;
+  text-align : right;
+  flex-shrink: 0;
+}
+
+.telao-agent-cost {
+  font-size  : 8px;
+  font-family: 'JetBrains Mono', monospace;
+  width      : 44px;
+  text-align : right;
+  flex-shrink: 0;
+}
+
+/* APIs */
+.telao-apis {
+  display  : flex;
+  flex-wrap: wrap;
+  gap      : 5px;
+}
+
+.telao-api-pill {
+  display    : flex;
+  align-items: center;
+  gap        : 4px;
+  border     : 1px solid;
+  border-radius: 12px;
+  padding    : 3px 8px;
+  font-size  : 9px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Animations */
+@keyframes telao-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+.telao-blink { animation: telao-blink 0.9s ease-in-out infinite; }

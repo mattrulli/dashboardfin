@@ -1,0 +1,234 @@
+/* ══════════════════════════════════════
+   EMAIL WIDGET — Guto Gestor
+   ══════════════════════════════════════ */
+
+.ew-root {
+  position      : absolute;
+  bottom        : 16px;
+  left          : 16px;
+  z-index       : 20;
+  font-family   : 'Inter', system-ui, sans-serif;
+}
+
+/* ── Pill (collapsed) ─────────────────── */
+
+.ew-pill {
+  display      : flex;
+  align-items  : center;
+  gap          : 6px;
+  background   : rgba(8, 14, 28, 0.92);
+  border       : 1px solid #1e3a5a;
+  border-radius: 20px;
+  padding      : 6px 14px 6px 10px;
+  cursor       : pointer;
+  color        : #c8d8f0;
+  font-size    : 11px;
+  font-weight  : 600;
+  letter-spacing: 1.5px;
+  transition   : all 0.2s;
+  backdrop-filter: blur(4px);
+  box-shadow   : 0 2px 12px #00000044;
+  position     : relative;
+}
+
+.ew-pill:hover {
+  border-color : #00d4ff55;
+  color        : #00d4ff;
+  box-shadow   : 0 2px 16px #00d4ff22;
+}
+
+.ew-pill-icon  { font-size: 14px; }
+.ew-pill-label { text-transform: uppercase; }
+
+.ew-badge {
+  position     : absolute;
+  top          : -4px;
+  right        : -4px;
+  background   : #ff3355;
+  color        : white;
+  font-size    : 9px;
+  font-weight  : 700;
+  width        : 16px;
+  height       : 16px;
+  border-radius: 50%;
+  display      : flex;
+  align-items  : center;
+  justify-content: center;
+  animation    : ew-pulse 1.2s ease-in-out infinite;
+}
+
+/* ── Card (expanded) ──────────────────── */
+
+.ew-card {
+  width        : 280px;
+  background   : rgba(6, 10, 20, 0.96);
+  border       : 1px solid #1e3a5a;
+  border-radius: 10px;
+  overflow     : hidden;
+  box-shadow   : 0 8px 32px #000000aa, 0 0 0 1px #00d4ff11;
+  backdrop-filter: blur(8px);
+}
+
+/* Header */
+.ew-header {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  padding        : 10px 12px;
+  border-bottom  : 1px solid #0e2040;
+  background     : #080e1c;
+}
+
+.ew-header-left { display: flex; align-items: center; gap: 8px; }
+.ew-header-right { display: flex; align-items: center; gap: 8px; }
+
+.ew-title {
+  font-size    : 11px;
+  font-weight  : 700;
+  letter-spacing: 1px;
+  color        : #00d4ff;
+  text-shadow  : 0 0 8px #00d4ff55;
+}
+
+/* Toggle switch */
+.ew-toggle {
+  display      : flex;
+  align-items  : center;
+  gap          : 5px;
+  border       : 1px solid;
+  border-radius: 12px;
+  padding      : 3px 8px 3px 5px;
+  cursor       : pointer;
+  font-size    : 9px;
+  font-weight  : 700;
+  font-family  : inherit;
+  letter-spacing: 1px;
+  transition   : all 0.2s;
+}
+
+.ew-toggle-on {
+  background  : #00ff8818;
+  border-color: #00ff8855;
+  color       : #00ff88;
+}
+
+.ew-toggle-off {
+  background  : #ff335518;
+  border-color: #ff335555;
+  color       : #ff3355;
+}
+
+.ew-toggle-knob {
+  width        : 8px;
+  height       : 8px;
+  border-radius: 50%;
+  background   : currentColor;
+  box-shadow   : 0 0 6px currentColor;
+  flex-shrink  : 0;
+}
+
+.ew-close {
+  background   : transparent;
+  border       : none;
+  color        : #3a5a6a;
+  cursor       : pointer;
+  font-size    : 12px;
+  padding      : 2px 4px;
+  border-radius: 4px;
+  line-height  : 1;
+  transition   : color 0.15s;
+}
+.ew-close:hover { color: #ff3355; }
+
+/* Status bar */
+.ew-status-bar {
+  display    : flex;
+  align-items: center;
+  gap        : 6px;
+  padding    : 6px 12px;
+  font-size  : 9px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #0a1828;
+}
+
+.ew-status-on  { background: #00ff8808; color: #00ff8899; }
+.ew-status-off { background: #ff335508; color: #ff335599; }
+.ew-status-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink:0; }
+
+/* Email list */
+.ew-list {
+  max-height: 220px;
+  overflow-y: auto;
+  padding   : 6px 0;
+}
+
+.ew-list::-webkit-scrollbar { width: 3px; }
+.ew-list::-webkit-scrollbar-track { background: transparent; }
+.ew-list::-webkit-scrollbar-thumb { background: #1a3050; border-radius: 2px; }
+
+.ew-empty {
+  font-size  : 10px;
+  color      : #2a4a6a;
+  text-align : center;
+  padding    : 20px 12px;
+  letter-spacing: 0.5px;
+}
+
+.ew-item {
+  padding      : 7px 12px;
+  border-bottom: 1px solid #080e1c;
+  cursor       : default;
+  transition   : background 0.15s;
+}
+.ew-item:hover { background: #0a1828; }
+.ew-item:last-child { border-bottom: none; }
+
+.ew-item-top {
+  display        : flex;
+  justify-content: space-between;
+  align-items    : center;
+  gap            : 8px;
+  margin-bottom  : 2px;
+}
+
+.ew-item-subject {
+  font-size    : 11px;
+  font-weight  : 500;
+  color        : #c0d0e0;
+  flex         : 1;
+  white-space  : nowrap;
+  overflow     : hidden;
+  text-overflow: ellipsis;
+}
+
+.ew-item-time {
+  font-size  : 9px;
+  color      : #3a5a6a;
+  flex-shrink: 0;
+}
+
+.ew-item-status {
+  font-size    : 9px;
+  font-weight  : 600;
+  letter-spacing: 0.5px;
+}
+
+.ew-ok      { color: #00ff8877; }
+.ew-pending { color: #ffaa0077; }
+
+/* Dots */
+.ew-dot {
+  width        : 7px;
+  height       : 7px;
+  border-radius: 50%;
+  flex-shrink  : 0;
+}
+.ew-dot-on  { background: #00ff88; box-shadow: 0 0 6px #00ff88; animation: ew-pulse 2s ease-in-out infinite; }
+.ew-dot-off { background: #ff3355; }
+
+/* Animations */
+@keyframes ew-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
